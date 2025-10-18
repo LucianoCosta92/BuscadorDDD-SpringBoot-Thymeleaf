@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+	rel="stylesheet" />
+<title>Buscador de DDD</title>
+</head>
+<body>
+	<div class="container mt-5 d-flex flex-column align-items-center">
+		<h2 th:text="${titulo}" class="mb-4 text-center">Título</h2>
+		
+		<div class="form-group w-50">
+			<form action="/buscador" method="get">
+				<div class="mb-3 text-center">
+					<label for="ddd" class="form-label">DDD:</label> 
+					<input type="text" maxlength="2"
+						th:placeholder="${placeholder}" name="ddd" id="ddd"
+						class="form-control d-inline-block w-25"
+						style="width: 50%;"
+						required="required">
+				</div>
+				<div class="text-center">
+					<button type="submit" class="btn btn-primary">Pesquisar</button>
+				</div>
+			</form>
+		</div>
+		
+		<div th:if="${dddResultado != null}" class="mt-4 w-50">
+			<p>
+				<strong>Estado: </strong><span th:text="${dddResultado.getEstado()}"></span>
+			</p>
+			<p>
+				<strong>Cidades:</strong>
+			</p>
+			<ul>
+				<li th:each="cidade : ${cidades}" th:text="${cidade}"></li>
+			</ul>
+		</div>
+	</div>
+
+	<div th:if="${erro}"
+		class="alert alert-danger mx-auto mt-3 text-center w-50" role="alert">
+		O DDD <span th:text="${placeholder}"></span> não foi encontrado ou
+		houve um erro na busca!
+	</div>
+</body>
+</html>
